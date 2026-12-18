@@ -150,6 +150,7 @@ of style. Following the reasoning matters more than following the letter.
 ### Testing
 - Table-driven tests with `t.Run` subtests, `t.Helper()` in helpers, `t.Cleanup` for teardown, and `t.Parallel()` where safe.
 - Always run `go test -race ./...` - data races only show up there.
+- Don't use the code's own helper methods to validate test results (its formatters, mappers, calculators, validators, query builders or decoders). If the helper is wrong, code and test agree and the test still passes. Write expected values independently: literals, hand-computed results, golden files, stdlib decoding. Test-only helpers (with `t.Helper()`) are fine, as are round-trip tests whose point is that encode and decode invert each other.
 - Keep table tests shallow: when cases need several `shouldCallX` flags, `setupMocks` funcs, or conditional assertions in the loop body, split into separate tests or smaller tables.
 - Test through small interfaces with hand-written fakes; use `httptest` for handlers; use real dependencies (testcontainers or a test DB) for repository tests since mocks can't catch SQL mistakes.
 - Cover the error paths and boundaries (empty, nil, negative, huge, cancelled context), not just the happy path. Use fuzzing for parsers and validators.
